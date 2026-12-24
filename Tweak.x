@@ -46,7 +46,24 @@ static void *ntu_inner_parser(void *wrapper) {
     return NULL;
 }
 
+// Login: auth.sendCode answers 406 UPDATE_APP_TO_LOGIN to clients the server
+// considers too old. The version it sees is MTApiEnvironment.appVersion
+// ("10.12 (28784) "), sent in initConnection. Report a newer version there;
+// the API layer is left untouched so the protocol stays correct.
+#define NTU_SPOOF_VERSION @"13.5"
+
+%hook MTApiEnvironment
+- (NSString *)appVersion {
+    NSString *orig = %orig;
+    if (![orig isKindOfClass:[NSString class]] || orig.length == 0) return orig;
+    NSRange sp = [orig rangeOfString:@" "];
+    NSString *rest = sp.location == NSNotFound ? @"" : [orig substringFromIndex:sp.location];
+    return [NTU_SPOOF_VERSION stringByAppendingString:rest];
+}
+%end
+
 %ctor {
+    %init;
     void *app = dlsym(RTLD_DEFAULT, SYM_PARSE_APP);
     void *no  = dlsym(RTLD_DEFAULT, SYM_PARSE_NO);
     if (!app || !no) {
