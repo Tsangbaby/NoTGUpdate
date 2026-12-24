@@ -6,7 +6,7 @@ include $(THEOS)/makefiles/common.mk
 
 TWEAK_NAME = NoTGUpdate
 NoTGUpdate_FILES = Tweak.x
-NoTGUpdate_FRAMEWORKS = Foundation
+NoTGUpdate_FRAMEWORKS = Foundation UIKit
 NoTGUpdate_CFLAGS = -fobjc-arc -Os
 
 include $(THEOS_MAKE_PATH)/tweak.mk

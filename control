@@ -1,6 +1,6 @@
 Package: com.tsangbaby.notgupdate
 Name: NoTGUpdate
-Version: 0.2.0
+Version: 0.2.1
 Architecture: iphoneos-arm64e
 Description: Hides Telegram's blocking "Telegram Update" screen (help.getAppUpdate) so an older Telegram stays usable.
 Maintainer: Tsangbaby
